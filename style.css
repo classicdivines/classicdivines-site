@@ -540,3 +540,5 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
 .left .tnk{flex-direction:row;align-items:stretch;width:100%}.left .tnk .tn{flex:1 1 0;min-width:0;display:flex}.left .tnk .msg{flex:1;min-width:0}.left .tnk .msg p{white-space:normal}}
 /* P10 11.12: a grey thumb under the mouse only gets its colour back; it no longer grows over the rows below (YouTube Test & Compare: same size for every variant) */
 .b.lose.peeked img{transform:none!important}
+/* 11.12 (peer check at 1280): the slider thumb at the end of «top 10%» and the % column stay inside the screen and clear of the slide dots on the right */
+@media(min-width:901px){.slide{padding-right:max(96px,calc(50vw - 660px))}}
