@@ -17,5 +17,5 @@ export default async req => {
   const t = Math.min(600, Math.round((b.t | 0) / 30) * 30); c.time[t] = (c.time[t] || 0) + 1;
   const d = b.m ? 'phone' : 'pc'; c.dev[d] = (c.dev[d] || 0) + 1;
   await st.setJSON(day, c);
-  return new Response('', { status: 204 });
+  return new Response(null, { status: 204 });
 };
