@@ -504,3 +504,12 @@ dialog::backdrop{background:rgba(2,4,10,.5)!important}dialog.bye::backdrop{opaci
 .brand{position:relative}.brand .wave{position:absolute;left:calc(100% + 10px);top:50%;width:1.25em;height:1.25em;margin-top:-.66em;transform-origin:70% 80%;animation:wave 2.2s cubic-bezier(.3,1.4,.5,1) both;pointer-events:none}@keyframes wave{0%{opacity:0;transform:scale(.3) rotate(0)}12%{opacity:1;transform:scale(1.15) rotate(0)}22%{transform:scale(1) rotate(18deg)}34%{transform:rotate(-12deg)}46%{transform:rotate(18deg)}58%{transform:rotate(-8deg)}70%{transform:rotate(10deg)}84%{opacity:1;transform:rotate(0)}100%{opacity:0;transform:scale(.8)}}@media(prefers-reduced-motion:reduce){.brand .wave{animation:none}}
 .rv2 header .org{grid-column:2/4;grid-row:3;justify-self:start;font-size:clamp(13px,.85vw,17px);font-weight:700;color:#5cc8ff;text-decoration:none}.rv2 header .org::before{content:'('}.rv2 header .org::after{content:')'}.rv2 header .org:hover{text-decoration:underline}
 @media(max-width:900px){.rv2 header .org{grid-row:4}}
+/* P2 11.12: the pinned slide always fits; quotes in the flow under the thumbnail, hidden on phones */
+.slide .left{min-width:0;display:flex;flex-direction:column;gap:14px}.left .tnk{position:static;margin:0}.reel{height:calc(var(--n)*42svh + 100svh)}
+@media(max-width:900px){.left .tnk{display:none}}
+/* P3 11.12: came-back card = quote + one line of dates with the time as a green chip, no empty bar, no stretched card */
+.backs .row{align-items:flex-start}.cb p{margin:14px 0 16px}.cb small{margin-top:0;font-size:17px;color:var(--soft)}.cb small b{color:#fff;font-weight:700}.cb small .mo{flex:none;font-weight:800;font-size:15px;color:#04140a;background:#2ee56b;border-radius:99px;padding:4px 12px}
+@media(min-width:1800px){.cb small{font-size:20px}.cb small .mo{font-size:18px}}
+/* P2 11.12: a vector opens with no card behind it */
+dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.sq.vec #boxF img{-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+.cb small{flex-wrap:wrap;row-gap:8px}.cb small span{white-space:nowrap}

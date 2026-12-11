@@ -68,6 +68,10 @@ function play(){
 // fresh tests first: what was already watched on earlier visits goes to the back of the queue
 const Seen=(()=>{let m={};try{m=JSON.parse(localStorage.tests||'{}')}catch{}return{n:k=>m[k]||0,add:k=>{m[k]=(m[k]||0)+1;try{localStorage.tests=JSON.stringify(m)}catch{}}}})();
 const S0=all('.slide');
+// the slide fits the pinned screen: the dev quotes sit under the thumbnail in the flow, and the whole slide shrinks when the window is short (150% scale, phones)
+S0.forEach(s=>{const sc=s.querySelector('.screen'),t=sc.querySelector('.tnk'),l=document.createElement('div');l.className='left';sc.before(l);l.append(sc);if(t)l.append(t)});
+function fitSlides(){const one=matchMedia('(max-width:900px)').matches;S0.forEach(s=>{const l=s.querySelector('.left'),t=s.querySelector('.txt');l.style.zoom=t.style.zoom='';const cs=getComputedStyle(s),av=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),need=one?l.offsetHeight+parseFloat(cs.rowGap||0)+t.offsetHeight:Math.max(l.offsetHeight,t.offsetHeight),z=Math.max(.55,Math.min(1,av/need));if(z<1)l.style.zoom=t.style.zoom=z.toFixed(3)})}
+addEventListener('resize',fitSlides);addEventListener('load',fitSlides);document.fonts?.ready.then(fitSlides);
 // the wall starts from another thumbnail on every visit
 {let v=0;try{v=+localStorage.visits||0;localStorage.visits=v+1}catch{}all('#grid .row').forEach(r=>{for(let i=0;i<v*2%r.children.length;i++)r.append(r.firstElementChild)})}
 let R=S0;const st=$('#steps'),reel=$('.reel');let cur=-1;
@@ -210,7 +214,7 @@ if(!still)all('.drift').forEach(box=>{
 const box=$('#box'),fig=$('#boxF'),im=$('#boxImg'),cap=$('#boxCap'),stage=$('#stage');let byPtr=false;addEventListener('pointerdown',()=>byPtr=true,true);addEventListener('keydown',e=>{if(e.key==='Tab')byPtr=false},true);let LST=G,at=0,run=0,from=null,closing=false;const told=new Set(),heard=new Set();let goated=false;try{goated=sessionStorage.goats==='1'}catch{}
 const card=([n,h,g,k,q,when],cls)=>{const d=document.createElement('div');d.className='fb '+cls;d.innerHTML=`<div class="hd"><img src="img/dev/${k}.webp" alt=""><div><b></b> <span></span></div></div><p>${q}</p>`;d.querySelector('b').textContent=n;d.querySelector('span').textContent=`@${h}`;if(when){const t=document.createElement('time');t.textContent=when;d.querySelector('.hd>div').append(t)}return d};
 async function show(i,src){
-  const me=++run;at=(i+LST.length)%LST.length;const b=LST[at],pic=b.querySelector('img.up')||b.querySelector('img');box.classList.toggle('sq',LST!==G&&!b.matches('.wide'));box.classList.toggle('bare',!b.dataset.n&&!b.dataset.g);from=src||null;closing=false;
+  const me=++run;at=(i+LST.length)%LST.length;const b=LST[at],pic=b.querySelector('img.up')||b.querySelector('img');box.classList.toggle('sq',LST!==G&&!b.matches('.wide'));box.classList.toggle('vec',b.matches('.vec'));box.classList.toggle('bare',!b.dataset.n&&!b.dataset.g);from=src||null;closing=false;
   stage.className='stage';stage.innerHTML='';fig.className='';im.src=pic.src;im.alt=pic.alt;
   {const q=b.dataset,mkEl=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;n.textContent=x;return n};cap.replaceChildren();
     if(q.n){const n=mkEl('b','',q.n);n.dataset.count='';n.dataset.to=q.n;cap.append(n)}
@@ -384,10 +388,12 @@ if(!still){const ARR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none
     new IntersectionObserver(([en])=>{o.vis=en.isIntersecting}).observe(m);return o});
   let lt=performance.now();const loop=t=>{const dt=Math.min(.05,(t-lt)/1000);lt=t;for(const o of R){if(!o.vis)continue;const W=o.k[0].offsetWidth+(parseFloat(getComputedStyle(o.m).columnGap)||14);if(!W)continue;const goal=o.on?.6:1;o.sp+=(goal-o.sp)*(1-Math.exp(-dt*4));const g=o.push*(1-Math.exp(-dt*9));o.push-=g;o.x+=o.dir*(W/o.secs)*o.sp*dt+g;o.x=((o.x%W)-W)%W;for(const c of o.k)c.style.transform=`translate3d(${o.x}px,0,0)`}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
-// D4 (his note 10.12.2026): a wave when you come back to the tab
-(()=>{const T0=document.title;let away=0,tm=0;const br=document.querySelector('.top .brand');
-document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();clearTimeout(tm);document.title='👋 come back';return}
-document.title=T0;if(!away||Date.now()-away<3000)return;document.title='👋 welcome back';tm=setTimeout(()=>document.title=T0,2600);
+// D4 (his note 10.12.2026), P2 11.12: while you're away the tab icon waves (the title stays still, so the name never jumps); back = a wave by the name
+(()=>{const br=document.querySelector('.top .brand'),L=[...document.querySelectorAll('link[rel=icon]')],H0=L.map(l=>l.href);let away=0,iv=0,F=null;
+const frames=()=>new Promise(r=>{if(F)return r(F);const im=new Image();im.onload=()=>{try{F=[-16,14].map(a=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.translate(40,48);x.rotate(a*Math.PI/180);x.drawImage(im,-40,-48,64,64);return c.toDataURL('image/png')})}catch{F=null}r(F)};im.onerror=()=>r(null);im.src='img/emo/wave.svg'});
+const icon=h=>L.forEach((l,n)=>l.href=h||H0[n]);
+document.addEventListener('visibilitychange',async()=>{if(document.hidden){away=Date.now();const f=await frames();if(!f||!document.hidden)return;let k=0;icon(f[0]);clearInterval(iv);iv=setInterval(()=>icon(f[++k%2]),700);return}
+clearInterval(iv);icon(null);if(!away||Date.now()-away<3000)return;
 if(!br)return;br.querySelector('.wave')?.remove();const w=document.createElement('img');w.className='wave';w.src='img/emo/wave.svg';w.alt='';br.append(w);setTimeout(()=>w.remove(),2200)})})();
 
 // D13: which blocks a visitor reached and how far the thumbnail test went, sent once when the page is left
