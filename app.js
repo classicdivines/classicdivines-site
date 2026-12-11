@@ -179,7 +179,7 @@ if(!still)all('.drift').forEach(box=>{
   const blurs=o=>{const v=Math.abs(o.v*o.sp),k=v>1500?3:v>800?2:v>380?1:0;if(o.mb!==k){o.mb=k;for(const z of[1,2,3])o.el.classList.toggle('mb'+z,z===k)}};
   const hold0=(o,c)=>o.hold(c);let live=false,last=0;const wall=box.matches('.wall');
   const tick=t=>{
-    if(!live)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(vx){const h=rows.findIndex(o=>o.held),key=spinOf===box?'open':h>=0?rows[h].held:null;if(key!==spinKey){const cont=spinOn&&key==='open';if(spinOn&&!cont){spinOn=false;spinCool=t+3000}spinKey=key;spinAt=t}if(!spinOn&&key&&t-spinAt>250&&t>spinCool)spinOn=true;const lit=spinOn;if(h>=0)mid=h;spin0=lit?Math.min(8,spin0+dt*1.8):Math.max(0,spin0-dt*9)}
+    if(!live)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(vx){const h=rows.findIndex(o=>o.held),key=spinOf===box?'open':h>=0?rows[h].held:null;if(key!==spinKey){const cont=spinOn&&key==='open';if(spinOn&&!cont){spinOn=false;spinCool=t+3000}spinKey=key;spinAt=t}if(!spinOn&&key&&t-spinAt>150&&t>spinCool)spinOn=true;const lit=spinOn;if(h>=0)mid=h;spin0=lit?Math.min(8,spin0+dt*3.2):Math.max(0,spin0-dt*9)}
     for(const o of rows){
       const W=o.el.scrollWidth/2||1,half=o.W||(o.W=[...o.el.children].slice(0,o.N).reduce((s,c)=>s+c.offsetWidth,0)+(parseFloat(getComputedStyle(o.el).columnGap)||0)*o.N);
       const n=rows.indexOf(o),pace=Math.abs(o.v)||1,r=vx?Math.max(0,spin0-Math.abs(n-mid)*.45):0,goal=o.slow?.25:vx?1+(VMAX/pace)*Math.pow(Math.min(1,r/4.5),2):o.held?1.6:1;o.sp=(o.sp??1)+(goal-(o.sp??1))*(1-Math.exp(-dt*(goal<(o.sp??1)?2.2:4)));{const g=(o.push||0)*(1-Math.exp(-dt*9));o.push=(o.push||0)-g;o.x+=o.v*o.sp*dt+g}const wrap=o.x<=-half?half:o.x>0?-half:0;if(wrap){o.x+=wrap;if(!fine&&o.eye){const K=[...o.el.children],tw=K[K.indexOf(o.eye)+(wrap>0?-o.N:o.N)];if(tw&&tw!==o.dof){const was=o.eye.classList.contains('eye');o.eye.classList.remove('eye');o.eye=tw;tw.classList.toggle('eye',was)}}}
@@ -383,3 +383,17 @@ if(!still){const ARR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none
     m.addEventListener('pointerenter',()=>{o.on=true;m.classList.add('mqh')});m.addEventListener('pointerleave',()=>{o.on=false;m.classList.remove('mqh')});
     new IntersectionObserver(([en])=>{o.vis=en.isIntersecting}).observe(m);return o});
   let lt=performance.now();const loop=t=>{const dt=Math.min(.05,(t-lt)/1000);lt=t;for(const o of R){if(!o.vis)continue;const W=o.k[0].offsetWidth+(parseFloat(getComputedStyle(o.m).columnGap)||14);if(!W)continue;const goal=o.on?.6:1;o.sp+=(goal-o.sp)*(1-Math.exp(-dt*4));const g=o.push*(1-Math.exp(-dt*9));o.push-=g;o.x+=o.dir*(W/o.secs)*o.sp*dt+g;o.x=((o.x%W)-W)%W;for(const c of o.k)c.style.transform=`translate3d(${o.x}px,0,0)`}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
+// D4 (his note 10.12.2026): a wave when you come back to the tab
+(()=>{const T0=document.title;let away=0,tm=0;const br=document.querySelector('.top .brand');
+document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();clearTimeout(tm);document.title='👋 come back';return}
+document.title=T0;if(!away||Date.now()-away<3000)return;document.title='👋 welcome back';tm=setTimeout(()=>document.title=T0,2600);
+if(!br)return;br.querySelector('.wave')?.remove();const w=document.createElement('img');w.className='wave';w.src='img/emo/wave.svg';w.alt='';br.append(w);setTimeout(()=>w.remove(),2200)})})();
+
+// D13: which blocks a visitor reached and how far the thumbnail test went, sent once when the page is left
+(()=>{if(location.protocol==='file:')return;const seen=new Set(),t0=Date.now();let q=0,sent=false;
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)seen.add(e.target.id||e.target.className.split(' ')[0])},{threshold:.35});
+for(const s of document.querySelectorAll('main>section'))io.observe(s);
+document.querySelector('#quiz')?.addEventListener('click',e=>{if(e.target.closest('button'))q++},true);
+const send=()=>{if(sent)return;sent=true;try{navigator.sendBeacon('/.netlify/functions/ev',JSON.stringify({s:[...seen],q,t:Math.round((Date.now()-t0)/1000),m:innerWidth<900}))}catch{}};
+addEventListener('pagehide',send);document.addEventListener('visibilitychange',()=>{if(document.hidden&&Date.now()-t0>4000)send()})})();
