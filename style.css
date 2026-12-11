@@ -542,3 +542,9 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
 .b.lose.peeked img{transform:none!important}
 /* 11.12 (peer check at 1280): the slider thumb at the end of «top 10%» and the % column stay inside the screen and clear of the slide dots on the right */
 @media(min-width:901px){.slide{padding-right:max(96px,calc(50vw - 660px))}}
+/* 11.12 hassle review: Discord's reply preview above the message — spine from the left, small round avatar, name, the question cut to one line */
+.rre{position:relative;display:flex;align-items:center;gap:6px;margin:-4px 0 10px 22px;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;min-width:0}
+.rre::before{content:'';position:absolute;left:-18px;top:50%;width:14px;height:12px;border:2px solid #4e5d8a;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.rre .dav{flex:none;width:16px;height:16px;border-radius:50%;background:#5865f2}
+.rre b{font-weight:700;color:#c9d4f0;flex:none}.rre span{overflow:hidden;text-overflow:ellipsis}
+@media(min-width:1800px){.rre{font-size:17px}.rre .dav{width:20px;height:20px}}
