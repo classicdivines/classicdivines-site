@@ -30,7 +30,8 @@ function spin(e,ms=750){
 if(fine)document.addEventListener('pointerover',ev=>{const h=ev.target.closest('dl>div,.peak,.pair figure,.games a,.wall button,#boxF');if(!h||h.contains(ev.relatedTarget))return;h.querySelectorAll('[data-count]').forEach(e=>spin(e))});
 
 // ---- opening: the loading screen everyone has seen, then whose it is ----
-const hero=()=>{$('#hero').classList.add('go-in');setTimeout(()=>all('#hero [data-count]').forEach(e=>count(e)),still?0:850)};
+// P5 12.12: each hero number keeps the width of its final value while it counts up, so the row never re-wraps and the column never jumps
+const hero=()=>{$('#hero').classList.add('go-in');setTimeout(()=>{const N=all('#hero [data-count]');N.forEach(e=>{e.style.width='';e.style.width=e.getBoundingClientRect().width+'px';e.style.whiteSpace='nowrap'});N.forEach(e=>count(e))},still?0:850)};
 async function opening(){
   const I=$('#intro'),N=$('#introN'),S=$('#say');let dead=false;
   let shown=false;try{shown=sessionStorage.seen==='1';sessionStorage.seen='1'}catch{}
@@ -43,7 +44,7 @@ async function opening(){
   await new Promise(r=>{const f=t=>{if(dead)return r();const k=Math.max(0,Math.min(1,(t-t0)/1500)),q=k<.55?k*.55:.3025+(k-.55)/.45*.6975;I.style.setProperty('--p',q);N.textContent=Math.round(T*Math.pow(q,3)).toLocaleString('en-US');k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
   await wait(350);if(dead)return;
   const hit=async(x,ms)=>{if(dead)return;S.classList.remove('on');S.innerHTML='<span></span>';S.firstChild.textContent=x;void S.offsetWidth;S.classList.add('on');await wait(ms)};
-  await hit('36 billion visits',1250);end();
+  await hit(`${Math.floor(parseFloat(($('#s-all')?.dataset.to||'40B').replace(/[^\d.]/g,'')))} billion visits`,1250);end();
 }
 opening();
 

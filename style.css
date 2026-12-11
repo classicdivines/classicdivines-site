@@ -548,3 +548,5 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
 .rre .dav{flex:none;width:16px;height:16px;border-radius:50%;background:#5865f2}
 .rre b{font-weight:700;color:#c9d4f0;flex:none}.rre span{overflow:hidden;text-overflow:ellipsis}
 @media(min-width:1800px){.rre{font-size:17px}.rre .dav{width:20px;height:20px}}
+/* P4-P5 12.12 (his reload video): the three hero numbers fit one row at 1440-1707 (744 px needed, the row was 720), so «playing them now» no longer sits alone under them, cut by the screen edge */
+@media(min-width:901px) and (max-width:1799px){dl{max-width:800px}}
