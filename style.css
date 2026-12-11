@@ -526,3 +526,7 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
 .row>.twin{visibility:hidden}
 .row>.held{box-shadow:0 34px 80px rgba(0,0,0,.7)}
 .wall .row>.held,.lgw .row>.held{cursor:grab}
+/* P6 11.12: Kalinka's call 08.12 «I had to use my scrolling wheel 13 times… eight of them in a row are super annoying», his «im gonna fix it»; his P2 «не могу листать вниз фиксированная позиция»:
+   one wheel notch (~100 px) = one beat of the logo edit, ~2 notches per Results slide */
+.edit{height:calc(var(--n,7)*13svh + 100svh)}
+.reel{height:calc(var(--n)*26svh + 100svh)}

@@ -59,7 +59,8 @@ function play(){
   if(E.hidden)return;
   const step=(E.offsetHeight-innerHeight)/B.length,k=(scrollY-E.offsetTop+innerHeight*.1)/step;if(k<-.75){beat=-1;return}
   const i=Math.max(0,Math.min(B.length-1,Math.floor(k)));
-  if(i===3){const d=Math.min(F.length-1,Math.max(0,Math.floor((k-3)*F.length)));if(!F[d].classList.contains('on')){F.forEach((x,n)=>x.classList.toggle('on',n===d));fx.pop()}}
+  // P6 11.12: the beat is one wheel notch now, so the drafts flip by time, not by scroll
+  if(i===3&&beat!==3){clearInterval(play.fl);let d=0;const show=()=>{F.forEach((x,n)=>x.classList.toggle('on',n===d));fx.pop()};show();play.fl=setInterval(()=>{if(beat!==3||++d>=F.length)return clearInterval(play.fl);show()},260)}
   if(i===beat)return;const fwd=i>beat;beat=i;if(fwd){if(i===0){say('know');setTimeout(fx.whoosh,750)}if(i===1)say('who');if(i===2)setTimeout(fx.slam,200);if(i===4||i===5)fx.win()}B.forEach((b,n)=>b.classList.toggle('on',n===i));
   B[i].querySelectorAll('[data-count]').forEach(e=>setTimeout(()=>count(e,1800),250));
 }
@@ -157,7 +158,8 @@ const G=all('#grid button').sort((p,q)=>p.dataset.i-q.dataset.i);
 const tp=document.createElement('div');tp.className='tipname';tp.setAttribute('aria-hidden','true');document.body.append(tp);let tpOf=null;
 function tip(c){
   if(!c){tpOf=null;tp.classList.remove('on');return}
-  if(tpOf!==c){tpOf=c;tp.textContent=c.dataset.n?c.dataset.g:'';tp.classList.toggle('on',!!tp.textContent)}
+  // P6 11.12 his «название игры оно дергается… лучше просто убрать название»: no floating name
+  return;
   const r=c.getBoundingClientRect(),h=tp.offsetHeight,w=tp.offsetWidth,up=r.top-h-6,y=up<76?r.bottom+6:up;
   tp.style.transform=`translate3d(${Math.round(Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2)))}px,${Math.round(y)}px,0)`;
 }
