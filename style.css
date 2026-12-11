@@ -523,7 +523,8 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
 /* P3 11.12 «подобрал»: the picked card leaves an empty socket, its twin copy in the row is hidden — no blurred copy of the same thing (Kalinka) */
 .ghost.sock{filter:none;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 2px rgba(255,255,255,.07);border-radius:18px}
 .ghost.sock.seen{opacity:1}
-.row>.twin{visibility:hidden}
+/* P7 11.12: the twin stays visible while its neighbours slide over it (hiding it at once left a hole), hidden once covered */
+.row>.twin.gone{visibility:hidden}
 .row>.held{box-shadow:0 34px 80px rgba(0,0,0,.7)}
 .wall .row>.held,.lgw .row>.held{cursor:grab}
 /* P6 11.12: Kalinka's call 08.12 «I had to use my scrolling wheel 13 times… eight of them in a row are super annoying», his «im gonna fix it»; his P2 «не могу листать вниз фиксированная позиция»:
@@ -532,5 +533,5 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
 .reel{height:calc(var(--n)*26svh + 100svh)}
 /* P7: neighbours slide in under the lifted card and back out when it is put down */
 .wall .row>*,.lgw .row>*,.tick .row>*,.backs .row>*{transition-property:margin-right,opacity,filter,background,box-shadow;transition-duration:.35s;transition-timing-function:cubic-bezier(.3,.9,.3,1)}
-.row>.twin{visibility:hidden}
+
 .backs .row>.cb{transition:opacity .5s ease,filter .6s ease,background .25s,margin-right .35s cubic-bezier(.3,.9,.3,1)!important}
