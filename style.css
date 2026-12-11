@@ -535,3 +535,8 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
 .wall .row>*,.lgw .row>*,.tick .row>*,.backs .row>*{transition-property:margin-right,opacity,filter,background,box-shadow;transition-duration:.35s;transition-timing-function:cubic-bezier(.3,.9,.3,1)}
 
 .backs .row>.cb{transition:opacity .5s ease,filter .6s ease,background .25s,margin-right .35s cubic-bezier(.3,.9,.3,1)!important}
+/* P9 11.12 «лэйаут хуйня»: both columns start on one top line; the two quotes sit side by side under the thumbnail, as wide as it (no hole on the right) */
+@media(min-width:901px){.slide{align-items:start;align-content:center}.slide .txt{padding-top:6px}
+.left .tnk{flex-direction:row;align-items:stretch;width:100%}.left .tnk .tn{flex:1 1 0;min-width:0;display:flex}.left .tnk .msg{flex:1;min-width:0}.left .tnk .msg p{white-space:normal}}
+/* P10 11.12: a grey thumb under the mouse only gets its colour back; it no longer grows over the rows below (YouTube Test & Compare: same size for every variant) */
+.b.lose.peeked img{transform:none!important}
