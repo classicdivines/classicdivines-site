@@ -530,3 +530,7 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
    one wheel notch (~100 px) = one beat of the logo edit, ~2 notches per Results slide */
 .edit{height:calc(var(--n,7)*13svh + 100svh)}
 .reel{height:calc(var(--n)*26svh + 100svh)}
+/* P7: neighbours slide in under the lifted card and back out when it is put down */
+.wall .row>*,.lgw .row>*,.tick .row>*,.backs .row>*{transition-property:margin-right,opacity,filter,background,box-shadow;transition-duration:.35s;transition-timing-function:cubic-bezier(.3,.9,.3,1)}
+.row>.twin{visibility:hidden}
+.backs .row>.cb{transition:opacity .5s ease,filter .6s ease,background .25s,margin-right .35s cubic-bezier(.3,.9,.3,1)!important}
