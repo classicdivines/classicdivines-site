@@ -61,7 +61,7 @@ function play(){
   const step=(E.offsetHeight-innerHeight)/B.length,k=(scrollY-E.offsetTop+innerHeight*.1)/step;if(k<-.75){beat=-1;return}
   const i=Math.max(0,Math.min(B.length-1,Math.floor(k)));
   // P6 11.12: the beat is one wheel notch now, so the drafts flip by time, not by scroll
-  if(i===3&&beat!==3){clearInterval(play.fl);let d=0;const show=()=>{F.forEach((x,n)=>x.classList.toggle('on',n===d));fx.pop()};show();play.fl=setInterval(()=>{if(beat!==3||++d>=F.length)return clearInterval(play.fl);show()},260)}
+  if(i===3&&beat!==3){clearInterval(play.fl);let d=0;const show=()=>{F.forEach((x,n)=>x.classList.toggle('on',n===d));fx.pop()};show();play.fl=setInterval(()=>{if(beat!==3||++d>=F.length)return clearInterval(play.fl);show()},650)}// P16 12.12 his «логотип прогресс слишком быстро рисуется»: 260 → 650 ms a draft
   if(i===beat)return;const fwd=i>beat;beat=i;if(fwd){if(i===0){say('know');setTimeout(fx.whoosh,750)}if(i===1)say('who');if(i===2)setTimeout(fx.slam,200);if(i===4||i===5)fx.win()}B.forEach((b,n)=>b.classList.toggle('on',n===i));
   B[i].querySelectorAll('[data-count]').forEach(e=>setTimeout(()=>count(e,1800),250));
 }
@@ -305,7 +305,7 @@ setTimeout(()=>$('#hero').classList.add('idle'),5200);
     P.flat().forEach(rest);lay();if(still)return;
     const fl=c.dataset.flip?JSON.parse(c.dataset.flip):[];
     if(c.dataset.bad){im.src=c.dataset.bad;b.textContent=c.dataset.bn;c.classList.add('bad');await wait(1150);if(!ok())return;im.src=c.dataset.src;c.classList.remove('bad')}
-    else if(fl.length){c.classList.add('dkf');await wait(420);for(const s of fl){if(!ok())return;fit(im,s);im.classList.remove('kick');void im.offsetWidth;im.classList.add('kick');fx.pop();await wait(310)}if(!ok())return;c.classList.remove('dkf')}
+    else if(fl.length){c.classList.add('dkf');await wait(420);for(const s of fl){if(!ok())return;fit(im,s);im.classList.remove('kick');void im.offsetWidth;im.classList.add('kick');fx.pop();await wait(fl.some(s=>s.includes('/draft/'))?650:310)}if(!ok())return;c.classList.remove('dkf')}
     else{await wait(620);if(!ok())return}
     c.classList.add('won');fx.slam();
     if(b.dataset.v){b.dataset.to=b.dataset.v;count(b,c.dataset.bad?700:900);if(c.dataset.bad)setTimeout(()=>{if(ok()){burst(b,['#2ee56b','#fff','#8dffb5'],20);fx.win()}},650)}
