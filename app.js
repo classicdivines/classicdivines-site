@@ -79,7 +79,8 @@ addEventListener('resize',fitSlides);addEventListener('load',fitSlides);document
 let R=S0;const st=$('#steps'),reel=$('.reel');let cur=-1;
 function deal(){const old=new Set(R===S0?[]:R),one={};for(const s of S0){if(old.has(s))continue;const g=s.dataset.game,c=one[g];if(!c||Seen.n(s.dataset.id)<Seen.n(c.dataset.id))one[g]=s}
   let L=Object.values(one).sort((p,q)=>Seen.n(p.dataset.id)-Seen.n(q.dataset.id)||q.dataset.v-p.dataset.v).slice(0,4);
-  L.sort((p,q)=>q.dataset.v-p.dataset.v);S0.forEach(s=>s.remove());L.forEach(s=>{delete s.dataset.done;s.classList.remove('on','won');st.before(s)});R=L;reel.style.setProperty('--n',R.length);cur=-1;
+  // P17 12.12 his «почему именно верити первый»: a slide with a named client's words leads, then by play-through
+  const named=s=>s.querySelector('.tnk small[data-did]')?1:0;L.sort((p,q)=>named(q)-named(p)||q.dataset.v-p.dataset.v);S0.forEach(s=>s.remove());L.forEach(s=>{delete s.dataset.done;s.classList.remove('on','won');st.before(s)});R=L;reel.style.setProperty('--n',R.length);cur=-1;
   st.replaceChildren(...R.map((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.dataset.name);b.onclick=()=>scrollTo({top:reel.offsetTop+i*reelStep()+8});return b}))}
 const reelStep=()=>(reel.offsetHeight-innerHeight)/R.length;
 function swapOut(k){const used=new Set(R),G=new Set(R.map(s=>s.dataset.game)),ok=s=>!used.has(s)&&!G.has(s.dataset.game);let C=S0.filter(s=>ok(s)&&!s.dataset.full);if(!C.length){S0.forEach(s=>{if(ok(s))delete s.dataset.full});C=S0.filter(ok)}if(!C.length)return;C.sort((p,q)=>Seen.n(p.dataset.id)-Seen.n(q.dataset.id));const nw=C[0],old=R[k];delete nw.dataset.done;nw.classList.remove('on','won');old.replaceWith(nw);old.classList.remove('on');R=R.map((s,n)=>n===k?nw:s);st.children[k]?.setAttribute('aria-label',nw.dataset.name)}
@@ -233,7 +234,7 @@ if(!still)all('.drift').forEach(box=>{
 
 // ---- viewer: who said it, then everyone else, then the thumbnail, then the number ----
 const box=$('#box'),fig=$('#boxF'),im=$('#boxImg'),cap=$('#boxCap'),stage=$('#stage');let byPtr=false;addEventListener('pointerdown',()=>byPtr=true,true);addEventListener('keydown',e=>{if(e.key==='Tab')byPtr=false},true);let LST=G,at=0,run=0,from=null,closing=false;const told=new Set(),heard=new Set();let goated=false;try{goated=sessionStorage.goats==='1'}catch{}
-const card=([n,h,g,k,q,when],cls)=>{const d=document.createElement('div');d.className='fb '+cls;d.innerHTML=`<div class="hd"><img src="img/dev/${k}.webp" alt=""><div><b></b> <span></span></div></div><p>${q}</p>`;d.querySelector('b').textContent=n;d.querySelector('span').textContent=h?`@${h}`:'in-game review';if(when){const t=document.createElement('time');t.textContent=when;d.querySelector('.hd>div').append(t)}return d};
+const card=([n,h,g,k,q,when],cls)=>{const d=document.createElement('div');d.className='fb '+cls;d.innerHTML=`<div class="hd"><img src="img/dev/${k}.webp" alt=""><div><b></b> <span></span></div></div><p>${q}</p>`;d.querySelector('b').textContent=n;d.querySelector('span').textContent=h.startsWith('~')?h.slice(1):`@${h}`;if(when){const t=document.createElement('time');t.textContent=when;d.querySelector('.hd>div').append(t)}return d};
 async function show(i,src){
   const me=++run;at=(i+LST.length)%LST.length;const b=LST[at],pic=b.querySelector('img.up')||b.querySelector('img');box.classList.toggle('sq',LST!==G&&!b.matches('.wide'));box.classList.toggle('vec',b.matches('.vec'));box.classList.toggle('bare',!b.dataset.n&&!b.dataset.g);from=src||null;closing=false;
   stage.className='stage';stage.innerHTML='';fig.className='';im.src=pic.src;im.alt=pic.alt;
