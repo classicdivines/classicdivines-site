@@ -240,7 +240,8 @@ async function show(i,src){
   {const q=b.dataset,mkEl=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;n.textContent=x;return n};cap.replaceChildren();
     if(q.n){const n=mkEl('b','',q.n);n.dataset.count='';n.dataset.to=q.n;cap.append(n)}
     const box2=mkEl('div','ginfo','');if(q.g)box2.append(mkEl('span','gname',q.g));const l=mkEl('span','gstat','');
-    for(const[v,t]of[[q.peak,'peak'],[q.visits,'visits']])if(v){const x=mkEl('i','','');x.append(mkEl('strong','',v),' '+t);l.append(x)}
+    // P13 12.12 his «между 12k и peak… players, gotta be specific»: «12K players at peak», the added words in a quiet grey
+    for(const[v,t]of[[q.peak,'peak'],[q.visits,'visits']])if(v){const x=mkEl('i','','');x.append(mkEl('strong','',v),' ');if(t==='peak')x.append(mkEl('span','gq','players at'),' ');x.append(t);l.append(x)}
     if(l.childNodes.length)box2.append(l);if(q.who){const w=mkEl('span','for',q.who==='YouTube channel'?'':'for ');const L=q.wl?mkEl('a','',q.who):mkEl('strong','',q.who);if(q.wl){L.href='https://www.roblox.com/'+q.wl;L.target='_blank';L.rel='noopener'}w.append(L);box2.append(w)}if(box2.childNodes.length)cap.append(box2)}
   if(!box.open){box.classList.remove('bye');box.showModal()}
   const said=JSON.parse(b.dataset.said).filter(q=>!heard.has(q[3]+q[4]));said.forEach(q=>heard.add(q[3]+q[4]));

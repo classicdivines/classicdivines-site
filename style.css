@@ -581,3 +581,7 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
 
 /* P10 12.12: ribbons scroll by press-and-drag (mouse, finger, pen); vertical swipes still scroll the page */
 .grab{touch-action:pan-y}@media(hover:hover) and (pointer:fine){.grab{cursor:grab}.grab img{-webkit-user-drag:none}}html.grabbing,html.grabbing *{cursor:grabbing!important;user-select:none!important}
+
+/* P13 12.12: «players at» between the number and «peak», quieter than the label */
+.gstat .gq{color:rgba(219,230,251,.5);font-weight:500}
+#boxCap .gstat .gq,.gstat .gq{font:inherit;font-weight:500;letter-spacing:inherit;padding:0;margin:0;color:rgba(219,230,251,.5)}
