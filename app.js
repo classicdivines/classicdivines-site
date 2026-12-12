@@ -233,7 +233,7 @@ if(!still)all('.drift').forEach(box=>{
 
 // ---- viewer: who said it, then everyone else, then the thumbnail, then the number ----
 const box=$('#box'),fig=$('#boxF'),im=$('#boxImg'),cap=$('#boxCap'),stage=$('#stage');let byPtr=false;addEventListener('pointerdown',()=>byPtr=true,true);addEventListener('keydown',e=>{if(e.key==='Tab')byPtr=false},true);let LST=G,at=0,run=0,from=null,closing=false;const told=new Set(),heard=new Set();let goated=false;try{goated=sessionStorage.goats==='1'}catch{}
-const card=([n,h,g,k,q,when],cls)=>{const d=document.createElement('div');d.className='fb '+cls;d.innerHTML=`<div class="hd"><img src="img/dev/${k}.webp" alt=""><div><b></b> <span></span></div></div><p>${q}</p>`;d.querySelector('b').textContent=n;d.querySelector('span').textContent=`@${h}`;if(when){const t=document.createElement('time');t.textContent=when;d.querySelector('.hd>div').append(t)}return d};
+const card=([n,h,g,k,q,when],cls)=>{const d=document.createElement('div');d.className='fb '+cls;d.innerHTML=`<div class="hd"><img src="img/dev/${k}.webp" alt=""><div><b></b> <span></span></div></div><p>${q}</p>`;d.querySelector('b').textContent=n;d.querySelector('span').textContent=h?`@${h}`:'in-game review';if(when){const t=document.createElement('time');t.textContent=when;d.querySelector('.hd>div').append(t)}return d};
 async function show(i,src){
   const me=++run;at=(i+LST.length)%LST.length;const b=LST[at],pic=b.querySelector('img.up')||b.querySelector('img');box.classList.toggle('sq',LST!==G&&!b.matches('.wide'));box.classList.toggle('vec',b.matches('.vec'));box.classList.toggle('bare',!b.dataset.n&&!b.dataset.g);from=src||null;closing=false;
   stage.className='stage';stage.innerHTML='';fig.className='';im.src=pic.src;im.alt=pic.alt;
