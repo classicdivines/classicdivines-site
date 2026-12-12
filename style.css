@@ -437,8 +437,7 @@ dialog::backdrop{background:rgba(2,4,10,.5)!important}dialog.bye::backdrop{opaci
 .brn{display:flex;align-items:center;gap:14px;white-space:nowrap;color:#8d96ab;text-decoration:none;font-weight:800;font-size:20px;transition:color .25s}.brn:hover{color:#fff}.brn img{width:56px;height:56px;border-radius:14px;filter:grayscale(1) contrast(.85) brightness(1.15);opacity:.75;transition:filter .25s,opacity .25s}.brn:hover img{filter:none;opacity:1}
 @media(max-width:700px){.brn{font-size:16px;gap:10px}.brn img{width:44px;height:44px;border-radius:11px}.brs .mq,.brs .mq>div{gap:28px}}
 
-.mq{position:relative}.mqa{position:absolute;top:50%;z-index:5;width:58px;height:58px;margin-top:-29px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#0d1838;border:2px solid #2a3d73;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;opacity:0;transition:opacity .2s,background .2s,translate .2s}.mqa.l{left:18px}.mqa.l svg{rotate:180deg}.mqa.r{right:18px}.mqh .mqa{opacity:1}.mqa:hover{background:#123a9a;translate:0 -2px}
-.hasa{position:relative}.drift.hasa>button.mqa,.mq>button.mqa{all:unset;box-sizing:border-box;position:absolute;top:50%;z-index:5;width:58px;height:58px;margin-top:-29px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#0d1838;border:2px solid #2a3d73;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;opacity:0;transition:opacity .2s,background .2s,translate .2s;aspect-ratio:1;filter:none;transform:none}.drift.hasa>button.mqa.l,.mq>button.mqa.l{left:18px}.drift.hasa>button.mqa.r,.mq>button.mqa.r{right:18px}.mqh.mqh.mqh>button.mqa{opacity:1}.drift.hasa>button.mqa:hover,.mq>button.mqa:hover{background:#123a9a;translate:0 -2px}
+.mq{position:relative}
 .qtm{width:min(520px,70%);height:8px;margin:0 auto 22px;border-radius:9px;background:#14203a;overflow:hidden}.qtm i{display:block;height:100%;background:#2ee56b;transform-origin:0 50%;transition:background .3s}.qtm.low i{background:#ff3b5c}
 .shout .eye mark,.backs .eye mark{--mb:#fff;animation:kwfl 2.6s ease-in-out infinite}
 @keyframes kwfl{0%{background-position:100% 0}30%{background-position:0 0}100%{background-position:0 0}}
@@ -457,8 +456,6 @@ dialog::backdrop{background:rgba(2,4,10,.5)!important}dialog.bye::backdrop{opaci
 .brn img{width:80px;height:80px;border-radius:18px}.brs .mq,.brs .mq>div{gap:34px}
 @media(max-width:700px){.brn img{width:56px;height:56px;border-radius:13px}.brs .mq,.brs .mq>div{gap:20px}}
 .big b{text-align:right}
-.dks.hasa>button.mqa{all:unset;box-sizing:border-box;position:absolute;top:50%;z-index:6;width:58px;height:58px;margin-top:-29px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#0d1838;border:2px solid #2a3d73;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;opacity:0;transition:opacity .2s,background .2s}.dks.hasa>button.mqa.l{left:0}.dks.hasa>button.mqa.l svg{rotate:180deg}.dks.hasa>button.mqa.r{right:0}.dks.mqh>button.mqa{opacity:1}.dks.hasa>button.mqa:hover{background:#123a9a}
-.dks.hasa>button.mqa{z-index:60}
 .load i{background:linear-gradient(#56ff83,#2ee56b 45%,#14d455)}
 .prog{background:linear-gradient(90deg,var(--pink),#a66bff 55%,var(--sky));transform:none;clip-path:inset(0 calc((1 - var(--p,0))*100%) 0 0)}
 .cb .span i,.cb.eye .span i,.cb.held .span i{background:linear-gradient(90deg,var(--pink),#a66bff 55%,var(--sky))}
@@ -570,3 +567,17 @@ dialog.sq.vec #boxF{background:none!important;box-shadow:none!important}dialog.s
 .rv2 header>a.pl:nth-child(2),.rv2 header>b,.rv2 header>small{align-self:last baseline;padding-bottom:0}
 .rv2 header>a.pl{margin:0}
 @media(max-width:900px){.rv2 header>a.pl:nth-child(2),.rv2 header>b{grid-column:2/4;grid-row:1;align-self:end}.rv2 header>small{grid-column:2/4;grid-row:2;align-self:start}.rv2 header>time{grid-column:2/4;grid-row:3;align-self:start}.rv2 header>a.pl:first-child{grid-row:1/4}}
+/* P9 12.12 «1 year+ странно выглядит… подобную инфу можно за кнопкой read more»: a came-back card shows the quote; years and dates open under a small «more» */
+.cb .cbm{margin-top:2px}
+.cb .cbm summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;font-size:15px;color:#8ea3cf;padding:4px 0;user-select:none}
+.cb .cbm summary::-webkit-details-marker{display:none}
+.cb .cbm summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -2px;transition:rotate .2s,translate .2s}
+.cb .cbm[open] summary::after{rotate:225deg;translate:0 2px}
+.cb .cbm[open] summary span{font-size:0}.cb .cbm[open] summary span::after{content:'less';font-size:15px}
+.cb .cbm summary:hover{color:#fff}
+.cb .cbm[open]>.cbyr,.cb .cbm[open]>small{animation:rise .3s var(--out) both}
+.cb .cbm>.cbyr{margin:10px 0 12px}
+@media(min-width:1800px){.cb .cbm summary,.cb .cbm[open] summary span::after{font-size:18px}}
+
+/* P10 12.12: ribbons scroll by press-and-drag (mouse, finger, pen); vertical swipes still scroll the page */
+.grab{touch-action:pan-y}@media(hover:hover) and (pointer:fine){.grab{cursor:grab}.grab img{-webkit-user-drag:none}}html.grabbing,html.grabbing *{cursor:grabbing!important;user-select:none!important}
